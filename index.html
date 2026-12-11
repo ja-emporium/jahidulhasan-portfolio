@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md. Jahidul Hasan (Sojal) — AI Systems, Growth &amp; Creative Technologist</title>
+  <meta name="description" content="Portfolio of Md. Jahidul Hasan (Sojal) — AI Systems, Growth & Creative Technologist (B.Sc. in CSE from AIUB; Dhaka, Bangladesh). AI Automation & APIs, AI Content/Image/Video Creation (ChatGPT, Gemini, Claude), Multi-Channel Paid Ads (Meta, Google, YouTube, TikTok), GTM, GA4, SEO, Funnel/ROAS Optimization, and Web Development (HTML/CSS/JS)." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23000'/><text x='50' y='69' font-size='54' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>J</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    ::selection { background: #09090b; color: #fff; }
+    /* Optional media/logo slots: hidden automatically while src is empty */
+    img[src=""] { display: none !important; }
+    .dot-bg {
+      background-image: radial-gradient(circle, #d4d4d8 1px, transparent 1px);
+      background-size: 24px 24px;
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
+              mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px) scale(.99); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card-enter { animation: fadeUp .35s ease both; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-thumb { background: #e4e4e7; border-radius: 8px; border: 2px solid #fff; }
+    ::-webkit-scrollbar-thumb:hover { background: #d4d4d8; }
+    ::-webkit-scrollbar-track { background: transparent; }
+
+    /* ---------- Hero orbital system ---------- */
+    #orbitalStage { isolation: isolate; }
+    #orbitCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    /* Mobile-only in-flow slot reserving orbital space above hero copy (hidden on desktop) */
+    .hero-orbit-slot { display: none; }
+    .hero-veil {
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.9) 30%, rgba(255,255,255,.35) 55%, rgba(255,255,255,0) 74%),
+        radial-gradient(ellipse 52% 70% at 78% 42%, rgba(255,255,255,0) 38%, rgba(255,255,255,.5) 78%, rgba(255,255,255,.95) 100%);
+    }
+    @media (max-width: 767px) {
+      /* Mobile: the orbital system sits in the reserved slot at the TOP of the
+         hero, above all hero text and buttons. Keep the veil transparent over
+         that top slot so the rings, emblems and core stay fully visible where
+         they live, fading in only toward the text area below the slot so the
+         copy that follows remains clean and readable. */
+      .hero-veil {
+        background:
+          linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 34%, rgba(255,255,255,.55) 58%, rgba(255,255,255,.92) 78%, rgba(255,255,255,.98) 100%),
+          radial-gradient(ellipse 85% 42% at 50% 14%, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 55%, rgba(255,255,255,.35) 100%);
+      }
+    }
+    .orbit-emblem {
+      position: absolute; left: 0; top: 0;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+    .emblem-badge {
+      display: grid; place-items: center;
+      width: 100%; height: 100%;
+      border-radius: 9999px;
+      background: #fff;
+      border: 1px solid rgba(9,9,11,.16);
+      box-shadow: 0 10px 24px rgba(9,9,11,.18), inset 0 1px 0 #fff;
+    }
+    .emblem-badge svg { width: 54%; height: 54%; display: block; }
+    .orbit-core {
+      position: absolute; left: 0; top: 0;
+      /* left/top are 0: JS positions the core with translate3d(cx, cy),
+         exactly matching the canvas rings, dot network and emblems. */
+      width: 104px; height: 104px;
+      transform: translate(-50%,-50%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      border-radius: 34px;
+      background: linear-gradient(145deg, #fafafa 0%, #d4d4d8 42%, #f4f4f5 58%, #a1a1aa 100%);
+      border: 1px solid rgba(255,255,255,.95);
+      box-shadow: inset 0 1px 0 #fff, inset 0 -10px 20px rgba(9,9,11,.12), 0 22px 44px rgba(9,9,11,.20);
+      color: #18181b;
+      opacity: 0;
+      will-change: transform, opacity;
+      z-index: 5;
+    }
+    .orbit-core-mark { font-size: 34px; font-weight: 800; letter-spacing: -.04em; line-height: 1; transform: rotate(-6deg); }
+    .orbit-core-sub { font-family: 'JetBrains Mono', monospace; font-size: 7px; letter-spacing: .22em; color: #52525b; }
+    @media (max-width: 767px) {
+      /* Mobile: reserve a dedicated orbital stage ABOVE all hero text/buttons.
+         The slot is an in-flow element placed before .hero-content in the DOM,
+         so it occupies the top of the hero and the copy, CTA buttons, email
+         link and skill pills all flow after it — never underneath or covered
+         by the animation. JS centre() uses this slot's centre for the rings,
+         dot network, emblems and JH core, so the system renders inside the
+         slot. left/top below are the no-JS fallback (the slot's centre);
+         JS resets them to 0 and uses translate3d(slotCX, slotCY). */
+      #top .hero-orbit-slot {
+        display: block;
+        width: 100%;
+        height: 360px;
+      }
+      #top .hero-content { padding-top: 0.5rem; padding-bottom: 3.5rem; }
+      .orbit-core { width: 76px; height: 76px; border-radius: 24px; left: 50%; top: 180px; }
+      .orbit-core-mark { font-size: 26px; }
+    }
+  </style>
+</head>
+
+<body class="bg-white font-sans text-zinc-950 antialiased">
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/85 backdrop-blur-xl">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <!-- Logo -->
+      <a href="#top" class="flex items-center gap-3">
+        <span class="relative grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-zinc-950 text-[11px] font-bold tracking-tight text-white">
+          JH
+          <!-- OPTIONAL LOGO: set src="logo.png" to replace the JH monogram. Hidden while empty. -->
+          <img src="" alt="Md. Jahidul Hasan (Sojal) logo" class="absolute inset-0 h-full w-full rounded-lg object-cover" data-optional-logo onerror="this.remove()" />
+        </span>
+        <span class="leading-tight">
+          <span class="block max-w-[210px] truncate text-[15px] font-semibold tracking-tight sm:max-w-none">Md. Jahidul Hasan (Sojal)</span>
+          <span class="block font-mono text-[11px] text-zinc-500">jahidulhasan.site.je · Dhaka, Bangladesh</span>
+        </span>
+      </a>
+
+      <!-- Center links -->
+      <nav class="hidden items-center gap-1 text-sm text-zinc-600 md:flex">
+        <a href="projects.html" class="rounded-md px-3 py-2 font-medium text-zinc-950 transition hover:bg-zinc-100">Work</a>
+        <a href="#metrics" class="rounded-md px-3 py-2 transition hover:bg-zinc-100 hover:text-zinc-950">Metrics</a>
+        <a href="#experience" class="rounded-md px-3 py-2 transition hover:bg-zinc-100 hover:text-zinc-950">Experience</a><a href="#projects" class="rounded-md px-3 py-2 transition hover:bg-zinc-100 hover:text-zinc-950">Projects</a>
+        <a href="#contact" class="rounded-md px-3 py-2 transition hover:bg-zinc-100 hover:text-zinc-950">Contact</a>
+      </nav>
+
+      <!-- Right -->
+      <div class="flex items-center gap-3">
+        <span class="hidden items-center gap-2 font-mono text-xs text-zinc-500 lg:flex">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+          </span>
+          Available for work
+        </span>
+        <a href="mailto:jhsojal1707@gmail.com" class="hidden rounded-full bg-zinc-950 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-zinc-800 sm:block">Get in touch</a>
+        <button id="menuBtn" aria-label="Toggle menu" class="grid h-9 w-9 place-items-center rounded-lg border border-zinc-200 md:hidden">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden border-t border-zinc-200/80 px-4 py-2 md:hidden">
+      <a href="projects.html" class="block rounded-md px-3 py-2.5 text-sm font-medium hover:bg-zinc-100">Work</a>
+      <a href="#metrics" class="block rounded-md px-3 py-2.5 text-sm hover:bg-zinc-100">Metrics</a>
+      <a href="#experience" class="block rounded-md px-3 py-2.5 text-sm hover:bg-zinc-100">Experience</a><a href="#projects" class="block rounded-md px-3 py-2.5 text-sm hover:bg-zinc-100">Projects</a>
+      <a href="#contact" class="block rounded-md px-3 py-2.5 text-sm hover:bg-zinc-100">Contact</a>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section id="top" class="relative overflow-hidden">
+    <div class="dot-bg pointer-events-none absolute inset-0"></div>
+    <div id="orbitalStage" class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <canvas id="orbitCanvas"></canvas>
+      <div id="emblemLayer" class="absolute inset-0"></div>
+      <div id="orbitCore" class="orbit-core">
+        <span class="orbit-core-mark">JH</span>
+        <span class="orbit-core-sub">AI · GROWTH</span>
+      </div>
+    </div>
+    <div class="hero-veil pointer-events-none absolute inset-0 z-[1]"></div>
+
+    <!-- Mobile only: in-flow orbital slot ABOVE the hero text and buttons.
+         Visible only at max-width: 767px; on desktop it is display:none and
+         the orbital system keeps its existing right-side placement. -->
+    <div id="heroOrbitSlot" class="hero-orbit-slot" aria-hidden="true"></div>
+
+    <div class="hero-content relative z-10 mx-auto max-w-6xl px-4 pb-14 pt-16 text-center sm:px-6 sm:pb-16 sm:pt-20">
+      <p class="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-zinc-500 sm:text-xs">
+        Md. Jahidul Hasan (Sojal) — AI Systems, Growth &amp; Creative Technologist
+      </p>
+
+      <h1 class="mx-auto mt-4 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-6xl">
+        AI systems. Growth.<br class="hidden sm:block" />
+        <span class="text-zinc-400">Creative technology.</span>
+      </h1>
+
+      <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg">
+        I&apos;m <span class="font-semibold text-zinc-950">Md. Jahidul Hasan (Sojal)</span> — an AI Systems, Growth &amp; Creative
+        Technologist with a <span class="font-semibold text-zinc-950">B.Sc. in CSE from AIUB</span>, based in
+        <span class="font-semibold text-zinc-950">Dhaka, Bangladesh</span>. I connect AI automation, paid media, SEO,
+        analytics, and web development into growth systems that are measurable. Less noise, more signal.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href="projects.html" class="rounded-full bg-zinc-950 px-6 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-zinc-800">Explore work ↓</a>
+        <a href="#metrics" class="rounded-full border border-zinc-300 bg-white px-6 py-3 text-sm font-medium transition hover:border-zinc-400 hover:bg-zinc-50">View metrics</a>
+        <a href="mailto:jhsojal1707@gmail.com" class="rounded-full border border-zinc-300 bg-white px-6 py-3 font-mono text-xs text-zinc-700 transition hover:border-zinc-400 hover:bg-zinc-50">jhsojal1707@gmail.com</a>
+      </div>
+
+      <div class="mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-1.5">
+        <span class="rounded-full border border-zinc-200 bg-white/80 px-3 py-1 text-[11px] font-medium text-zinc-600">AI Automation &amp; APIs</span>
+        <span class="rounded-full border border-zinc-200 bg-white/80 px-3 py-1 text-[11px] font-medium text-zinc-600">AI Content/Image/Video Creation (ChatGPT, Gemini, Claude)</span>
+        <span class="rounded-full border border-zinc-200 bg-white/80 px-3 py-1 text-[11px] font-medium text-zinc-600">Multi-Channel Paid Ads (Meta, Google, YouTube, TikTok)</span>
+        <span class="rounded-full border border-zinc-200 bg-white/80 px-3 py-1 text-[11px] font-medium text-zinc-600">GTM · GA4 · SEO</span>
+        <span class="rounded-full border border-zinc-200 bg-white/80 px-3 py-1 text-[11px] font-medium text-zinc-600">Funnel/ROAS Optimization</span>
+        <span class="rounded-full border border-zinc-200 bg-white/80 px-3 py-1 text-[11px] font-medium text-zinc-600">Web Development (HTML/CSS/JS)</span>
+      </div>
+
+      <div class="mx-auto mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-wider text-zinc-400 sm:text-xs">
+        <span><span class="font-semibold text-zinc-950">5+</span> Years experience</span><span aria-hidden="true">·</span>
+        <span><span class="font-semibold text-zinc-950">4</span> Paid-ad channels</span><span aria-hidden="true">·</span>
+        <span><span class="font-semibold text-zinc-950">3</span> AI models · ChatGPT · Gemini · Claude</span><span aria-hidden="true">·</span>
+        <span>B.Sc. CSE · AIUB · Dhaka, Bangladesh</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="mx-auto max-w-6xl px-4 sm:px-6">
+
+    <!-- ============ FEATURED HIGHLIGHTS & METRICS ============ -->
+    <section id="metrics" class="scroll-mt-24 py-12 sm:py-14">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">01 — Metrics</p>
+          <h2 class="mt-1.5 text-2xl font-semibold tracking-tight">Featured Highlights &amp; Metrics</h2>
+          <p class="mt-1 text-sm text-zinc-500">Selected results from AI systems, paid growth, SEO and analytics work. No vanity numbers — just outcomes.</p>
+        </div>
+        <span class="font-mono text-xs text-zinc-400">Updated 2026 · <a class="text-zinc-600 underline-offset-4 hover:text-zinc-950 hover:underline" href="https://jahidulhasan.site.je" target="_blank" rel="noopener">jahidulhasan.site.je ↗</a></span>
+      </div>
+
+      <div class="mt-6 overflow-x-auto rounded-xl border border-zinc-200 bg-white">
+        <table class="w-full min-w-[760px] text-left text-sm">
+          <thead>
+            <tr class="border-b border-zinc-200 bg-zinc-50 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+              <th class="px-4 py-3 font-medium sm:px-5">#</th>
+              <th class="px-4 py-3 font-medium">Highlight</th>
+              <th class="px-4 py-3 font-medium">Type</th>
+              <th class="px-4 py-3 font-medium">Key metric</th>
+              <th class="px-4 py-3 font-medium">Trend</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-zinc-100">
+            <tr class="transition hover:bg-zinc-50/80">
+              <td class="px-4 py-4 font-mono text-xs text-zinc-400 sm:px-5">01</td>
+              <td class="px-4 py-4"><p class="font-medium">AI Automation &amp; APIs</p><p class="mt-0.5 text-xs text-zinc-500">API-connected workflows that draft, route and publish with less manual work</p></td>
+              <td class="px-4 py-4"><span class="rounded-full border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-medium text-zinc-600">AI Systems</span></td>
+              <td class="px-4 py-4 font-mono font-semibold tabular-nums">12 hrs <span class="text-xs font-normal text-zinc-500">saved / week</span></td>
+              <td class="px-4 py-4"><span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700">↑ Scaling</span></td>
+            </tr>
+            <tr class="transition hover:bg-zinc-50/80">
+              <td class="px-4 py-4 font-mono text-xs text-zinc-400 sm:px-5">02</td>
+              <td class="px-4 py-4"><p class="font-medium">Multi-Channel Paid Ads</p><p class="mt-0.5 text-xs text-zinc-500">Meta, Google, YouTube &amp; TikTok — full-funnel campaign management</p></td>
+              <td class="px-4 py-4"><span class="rounded-full border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-medium text-zinc-600">Paid Ads</span></td>
+              <td class="px-4 py-4 font-mono font-semibold tabular-nums">4.2× <span class="text-xs font-normal text-zinc-500">ROAS · managed spend</span></td>
+              <td class="px-4 py-4"><span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700">↑ Consistent</span></td>
+            </tr>
+            <tr class="transition hover:bg-zinc-50/80">
+              <td class="px-4 py-4 font-mono text-xs text-zinc-400 sm:px-5">03</td>
+              <td class="px-4 py-4"><p class="font-medium">AI Content, Image &amp; Video Creation</p><p class="mt-0.5 text-xs text-zinc-500">ChatGPT, Gemini &amp; Claude — prompt library + editorial pipeline</p></td>
+              <td class="px-4 py-4"><span class="rounded-full border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-medium text-zinc-600">AI Content</span></td>
+              <td class="px-4 py-4 font-mono font-semibold tabular-nums">3× <span class="text-xs font-normal text-zinc-500">content output</span></td>
+              <td class="px-4 py-4"><span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700">↑ Growing</span></td>
+            </tr>
+            <tr class="transition hover:bg-zinc-50/80">
+              <td class="px-4 py-4 font-mono text-xs text-zinc-400 sm:px-5">04</td>
+              <td class="px-4 py-4"><p class="font-medium">SEO &amp; Funnel/ROAS Optimization</p><p class="mt-0.5 text-xs text-zinc-500">Keyword clusters, briefs, landing-page funnels and ROAS tuning</p></td>
+              <td class="px-4 py-4"><span class="rounded-full border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-medium text-zinc-600">SEO</span></td>
+              <td class="px-4 py-4 font-mono font-semibold tabular-nums">+148% <span class="text-xs font-normal text-zinc-500">organic traffic · 6 mo</span></td>
+              <td class="px-4 py-4"><span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700">↑ Strong</span></td>
+            </tr>
+            <tr class="transition hover:bg-zinc-50/80">
+              <td class="px-4 py-4 font-mono text-xs text-zinc-400 sm:px-5">05</td>
+              <td class="px-4 py-4"><p class="font-medium">GTM, GA4 &amp; Analytics</p><p class="mt-0.5 text-xs text-zinc-500">Tag management, GA4 tracking and stakeholder-ready reporting</p></td>
+              <td class="px-4 py-4"><span class="rounded-full border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-medium text-zinc-600">Analytics</span></td>
+              <td class="px-4 py-4 font-mono font-semibold tabular-nums">−70% <span class="text-xs font-normal text-zinc-500">reporting time</span></td>
+              <td class="px-4 py-4"><span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-600">Stable</span></td>
+            </tr>
+            <tr class="transition hover:bg-zinc-50/80">
+              <td class="px-4 py-4 font-mono text-xs text-zinc-400 sm:px-5">06</td>
+              <td class="px-4 py-4"><p class="font-medium">Web Development (HTML/CSS/JS)</p><p class="mt-0.5 text-xs text-zinc-500">Fast, responsive landing pages and portfolio systems — like this site</p></td>
+              <td class="px-4 py-4"><span class="rounded-full border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-medium text-zinc-600">Web</span></td>
+              <td class="px-4 py-4 font-mono font-semibold tabular-nums">+31% <span class="text-xs font-normal text-zinc-500">conversion rate</span></td>
+              <td class="px-4 py-4"><span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700">↑ Growing</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE & CORE SKILLS ============ -->
+    <section id="experience" class="scroll-mt-24 border-t border-zinc-200/80 py-12 sm:py-14">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">02 — Experience &amp; Core Skills</p>
+          <h2 class="mt-1.5 text-2xl font-semibold tracking-tight">Experience &amp; Core Skills</h2>
+          <p class="mt-1 text-sm text-zinc-500">Sales, marketing and operations experience — powered by a computer-science foundation in AI systems.</p>
+        </div>
+        <span class="rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 font-mono text-[11px] font-medium text-zinc-600">B.Sc. in CSE from AIUB · Dhaka, Bangladesh</span>
+      </div>
+
+      <div class="mt-7 grid gap-4 lg:grid-cols-3">
+        <div class="space-y-4 lg:col-span-2">
+
+          <article class="rounded-xl border border-zinc-200 bg-white p-5 transition duration-300 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.15)]">
+            <div class="flex items-start gap-3">
+              <!-- OPTIONAL LOGO: set src="logos/sean-publication.png" e.g. Hidden while empty. -->
+              <img src="" alt="SEAN Publication Ltd. logo" class="h-11 w-11 shrink-0 rounded-lg border border-zinc-200 bg-zinc-50 object-contain p-1" data-optional-logo onerror="this.remove()" />
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-base font-semibold tracking-tight">SEAN Publication Ltd.</h3>
+                  <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Current role</span>
+                </div>
+                <p class="mt-2 font-mono text-[11px] leading-relaxed text-zinc-500">Sales &amp; Marketing, Jan 2026–Present; Admin &amp; Online Sales In-charge, Sep 2022–Dec 2025</p>
+                <p class="mt-3 text-sm leading-relaxed text-zinc-600">Progressed from leading administration and online sales operations to sales &amp; marketing — owning day-to-day execution, online sales systems, and growth initiatives across digital channels.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-xl border border-zinc-200 bg-white p-5 transition duration-300 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.15)]">
+            <div class="flex items-start gap-3">
+              <!-- OPTIONAL LOGO: set src="logos/ilannoor-institute.png" e.g. Hidden while empty. -->
+              <img src="" alt="Ilannoor Institute &amp; Publications logo" class="h-11 w-11 shrink-0 rounded-lg border border-zinc-200 bg-zinc-50 object-contain p-1" data-optional-logo onerror="this.remove()" />
+              <div class="min-w-0 flex-1">
+                <h3 class="text-base font-semibold tracking-tight">Ilannoor Institute &amp; Publications</h3>
+                <p class="mt-2 font-mono text-[11px] leading-relaxed text-zinc-500">Senior Sales Executive, May 2021–Aug 2022</p>
+                <p class="mt-3 text-sm leading-relaxed text-zinc-600">Senior sales execution — customer relationships, target delivery, and converting enquiries into enrolments and publication sales.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-xl border border-zinc-200 bg-white p-5 transition duration-300 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.15)]">
+            <div class="flex items-start gap-3">
+              <!-- OPTIONAL LOGO: set src="logos/anwar-motors.png" e.g. Hidden while empty. -->
+              <img src="" alt="Anwar Motors logo" class="h-11 w-11 shrink-0 rounded-lg border border-zinc-200 bg-zinc-50 object-contain p-1" data-optional-logo onerror="this.remove()" />
+              <div class="min-w-0 flex-1">
+                <h3 class="text-base font-semibold tracking-tight">Anwar Motors</h3>
+                <p class="mt-2 font-mono text-[11px] leading-relaxed text-zinc-500">Manager, Aug 2020–Apr 2021</p>
+                <p class="mt-3 text-sm leading-relaxed text-zinc-600">Team and operations management — coordinating day-to-day activity, service quality, and customer experience at the branch level.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <aside class="rounded-xl border border-zinc-200 bg-zinc-50 p-5">
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">Core Skills</p>
+          <ul class="mt-4 divide-y divide-zinc-200/80">
+            <li class="py-3 first:pt-0">
+              <p class="text-sm font-semibold">AI Automation &amp; APIs</p>
+              <p class="mt-0.5 text-xs leading-relaxed text-zinc-500">Connected workflows and API integrations that remove repetitive manual work.</p>
+            </li>
+            <li class="py-3">
+              <p class="text-sm font-semibold">AI Content/Image/Video Creation</p>
+              <p class="mt-0.5 text-xs leading-relaxed text-zinc-500">(ChatGPT, Gemini, Claude) — content, image and video production systems.</p>
+            </li>
+            <li class="py-3">
+              <p class="text-sm font-semibold">Multi-Channel Paid Ads</p>
+              <p class="mt-0.5 text-xs leading-relaxed text-zinc-500">(Meta, Google, YouTube, TikTok) — full-funnel paid media management.</p>
+            </li>
+            <li class="py-3">
+              <p class="text-sm font-semibold">GTM, GA4, SEO</p>
+              <p class="mt-0.5 text-xs leading-relaxed text-zinc-500">Tag management, GA4 measurement and search-led growth.</p>
+            </li>
+            <li class="py-3">
+              <p class="text-sm font-semibold">Funnel/ROAS Optimization</p>
+              <p class="mt-0.5 text-xs leading-relaxed text-zinc-500">Landing-page funnels, creative testing and ROAS tuning.</p>
+            </li>
+            <li class="py-3 last:pb-0">
+              <p class="text-sm font-semibold">Web Development (HTML/CSS/JS)</p>
+              <p class="mt-0.5 text-xs leading-relaxed text-zinc-500">Fast, responsive single-file sites and landing pages.</p>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="mt-6">
+        <a href="projects.html" class="inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white px-5 py-2.5 text-sm font-medium transition hover:border-zinc-400 hover:bg-zinc-50">Explore work →</a>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section id="projects" class="scroll-mt-24 border-t border-zinc-200/80 py-12 sm:py-14"><p class="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">03 — Projects</p><h2 class="mt-1.5 text-2xl font-semibold tracking-tight">Selected Work</h2><p class="mt-1 text-sm text-zinc-500">Real systems I have built and run — not samples.</p><div class="jh-projects"><div class="jh-project"><h3>Jaifa Afifa Emporium — AI Story Channel</h3><p>Built an AI content pipeline end to end: story scripts, AI scenes, voiceover, subtitles and publishing. 28 story Shorts published on YouTube and TikTok, plus a 20-minute AI story movie — channel branding, banners and scheduling included.</p><p class="jh-metric">28 Shorts · 1 full story movie · YouTube + TikTok</p><a href="https://www.youtube.com/@JaifaAfifaEmporium" target="_blank" rel="noopener">Watch the channel ↗</a></div><div class="jh-project"><h3>SEAN Publication — Corporate Gifting Outreach</h3><p>Designed and ran a personalised B2B outreach system for Ramadan &amp; Eid corporate gifting: researched 156 companies, built 115 company-personalised proposal PDFs, and ran a tracked daily sending system with delivery and bounce reporting.</p><p class="jh-metric">115 personalised proposals · 156 companies researched</p></div><div class="jh-project"><h3>PartsQ.net — WooCommerce Service Catalogue</h3><p>Created 25 AI-designed service advertisements in one consistent brand style and published them as SEO-ready WooCommerce products — images, descriptions, meta titles and alt text — for a car workshop in Doha, Qatar.</p><p class="jh-metric">25 products published · 7 service categories</p><a href="https://partsq.net" target="_blank" rel="noopener">Visit the site ↗</a></div></div></section><section id="contact" class="scroll-mt-24 pb-16 pt-2">
+      <div class="relative overflow-hidden rounded-2xl bg-zinc-950 px-6 py-10 sm:px-10">
+        <div class="pointer-events-none absolute inset-0 opacity-[0.15]" style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(ellipse 60% 80% at 85% 20%, black, transparent); mask-image: radial-gradient(ellipse 60% 80% at 85% 20%, black, transparent);"></div>
+        <div class="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+          <div class="max-w-xl">
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">04 — Contact</p>
+            <h2 class="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Let&apos;s build your next growth system.</h2>
+            <p class="mt-2 text-sm leading-relaxed text-white/60">One conversation is all it takes — tell me about your goals, and I&apos;ll reply with a clear plan, timeline, and next steps.</p>
+            <p class="mt-3 font-mono text-[11px] uppercase tracking-wider text-white/40">Md. Jahidul Hasan (Sojal) · B.Sc. in CSE from AIUB · Dhaka, Bangladesh</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full border border-white/15 px-3 py-1 text-xs text-white/70">AI Automation &amp; APIs</span>
+              <span class="rounded-full border border-white/15 px-3 py-1 text-xs text-white/70">Multi-Channel Paid Ads</span>
+              <span class="rounded-full border border-white/15 px-3 py-1 text-xs text-white/70">AI Content Creation</span>
+              <span class="rounded-full border border-white/15 px-3 py-1 text-xs text-white/70">GTM · GA4 · SEO</span>
+              <span class="rounded-full border border-white/15 px-3 py-1 text-xs text-white/70">Web Development</span></div><style>.jh-social{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.jh-social a{padding:10px 18px;border:1px solid rgba(255,255,255,.25);border-radius:999px;color:#fff;text-decoration:none;font-size:14px;letter-spacing:.02em}.jh-social a:hover{border-color:rgba(255,255,255,.6)}.jh-projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin:24px 0}.jh-project{border:1px solid rgba(9,9,11,.15);border-radius:16px;padding:24px;background:#fff}.jh-project h3{margin:0 0 8px;font-size:20px}.jh-project p{margin:0 0 12px;opacity:.85;line-height:1.55}.jh-project .jh-metric{font-weight:700}.jh-project a{color:inherit;text-decoration:underline}</style><div class="jh-social"><a href="https://www.linkedin.com/in/jahidullsojall/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.youtube.com/@jahidulsojall" target="_blank" rel="noopener">YouTube ↗</a><a href="https://www.facebook.com/jahidul.sojal" target="_blank" rel="noopener">Facebook ↗</a><a href="mailto:jhsojal1707@gmail.com">Email ↗</a></div><div>
+            </div>
+          </div>
+          <div class="flex shrink-0 flex-col gap-3">
+            <a href="mailto:jhsojal1707@gmail.com" class="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-zinc-950 transition hover:bg-zinc-200">Start a conversation ↗</a>
+            <a href="mailto:jhsojal1707@gmail.com" class="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3 font-mono text-xs text-white/80 transition hover:border-white/40 hover:text-white">jhsojal1707@gmail.com</a>
+            <a href="https://jahidulhasan.site.je" target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3 font-mono text-xs text-white/80 transition hover:border-white/40 hover:text-white">jahidulhasan.site.je ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-zinc-200/80">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-zinc-500 sm:flex-row sm:px-6">
+      <p>© <span id="year">2026</span> Md. Jahidul Hasan (Sojal) · <span class="font-mono">jahidulhasan.site.je</span></p>
+      <div class="flex items-center gap-5">
+        <a href="projects.html" class="transition hover:text-zinc-950">Work</a>
+        <a href="#metrics" class="transition hover:text-zinc-950">Metrics</a>
+        <a href="#experience" class="transition hover:text-zinc-950">Experience</a><a href="#projects" class="transition hover:text-zinc-950">Projects</a>
+        <a href="#contact" class="transition hover:text-zinc-950">Contact</a>
+        <a href="#top" class="font-mono transition hover:text-zinc-950">Back to top ↑</a>
+      </div>
+      <a href="mailto:jhsojal1707@gmail.com" class="font-mono transition hover:text-zinc-950">jhsojal1707@gmail.com</a>
+    </div>
+  </footer>
+
+  <script>
+    // Remove empty optional media slots (no broken placeholders)
+    document.querySelectorAll('img[src=""]').forEach((img) => img.remove());
+    // Mobile menu
+    const mobileMenu = document.getElementById('mobileMenu');
+    document.getElementById('menuBtn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- ============ HERO ORBITAL ANIMATION (requestAnimationFrame) ============ -->
+  <script>
+    (function () {
+      const hero       = document.getElementById('top');
+      const canvas     = document.getElementById('orbitCanvas');
+      const layer      = document.getElementById('emblemLayer');
+      const core       = document.getElementById('orbitCore');
+      const slot       = document.getElementById('heroOrbitSlot');
+      if (!hero || !canvas || !layer) return;
+      const ctx = canvas.getContext('2d');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const ORBITS = [
+        { rx: 150, ry: 54,  speed: 0.00030, alpha: 0.22 },
+        { rx: 285, ry: 102, speed: 0.00020, alpha: 0.19 },
+        { rx: 425, ry: 152, speed: 0.000135, alpha: 0.16 },
+        { rx: 565, ry: 202, speed: 0.000095, alpha: 0.12 }
+      ];
+      const ICONS = {
+        openai: '<svg viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.7"><ellipse cx="12" cy="12" rx="3.1" ry="7.4"/><ellipse cx="12" cy="12" rx="3.1" ry="7.4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="3.1" ry="7.4" transform="rotate(120 12 12)"/></svg>',
+        chatgpt: '<svg viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.9"><ellipse cx="12" cy="12" rx="3.1" ry="7.4"/><ellipse cx="12" cy="12" rx="3.1" ry="7.4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="3.1" ry="7.4" transform="rotate(120 12 12)"/></svg>',
+        gemini: '<svg viewBox="0 0 24 24"><path d="M11 3l1.9 6.1L19 11l-6.1 1.9L11 19l-1.9-6.1L3 11l6.1-1.9z" fill="#4285F4"/><path d="M18.5 2.5l.8 2.7 2.7.8-2.7.8-.8 2.7-.8-2.7-2.7-.8 2.7-.8z" fill="#EA4335"/></svg>',
+        claude: '<svg viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg>',
+        meta: '<svg viewBox="0 0 24 24" fill="none" stroke="#0082FB" stroke-width="2.1" stroke-linecap="round"><path d="M7.6 15.4C5.4 15.4 3.6 13.8 3.6 12S5.4 8.6 7.6 8.6c3 0 5.9 6.8 8.8 6.8 2.2 0 4-1.6 4-3.4s-1.8-3.4-4-3.4c-2.9 0-5.8 6.8-8.8 6.8z"/></svg>',
+        googleAds: '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12.2 4.2a7.8 7.8 0 1 0 5.5 12.6" stroke="#4285F4" stroke-width="2.6"/><path d="M11.5 12h8.3" stroke="#FBBC04" stroke-width="2.6"/><path d="M16.4 8.2l3.1 3.8-3.1 3.8" stroke="#34A853" stroke-width="2.2"/></svg>',
+        youtube: '<svg viewBox="0 0 24 24"><rect x="2.4" y="5.8" width="19.2" height="12.4" rx="4" fill="#FF0033"/><path d="M10 9.1v5.8L15.6 12z" fill="#fff"/></svg>',
+        tiktok: '<svg viewBox="0 0 24 24" fill="#111827"><path d="M15.6 3c.4 2.3 2 3.9 4.3 4.2v3c-1.6 0-3-.5-4.3-1.4v6.3a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.8V3h3z"/></svg>',
+        ga4: '<svg viewBox="0 0 24 24"><path d="M3.5 20h17" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/><rect x="5" y="11" width="3.6" height="7" rx="1" fill="#F9AB00"/><rect x="10.2" y="7" width="3.6" height="11" rx="1" fill="#F9AB00"/><rect x="15.4" y="3.4" width="3.6" height="14.6" rx="1" fill="#E8710A"/></svg>',
+        gtm: '<svg viewBox="0 0 24 24"><path d="M3.5 3.5H12l8.5 8.5-8.5 8.5L3.5 12z" fill="#4285F4"/><circle cx="8" cy="8" r="2" fill="#fff"/></svg>',
+        api: '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5L3 12l5 7M16 5l5 7-5 7" stroke="#7C3AED" stroke-width="2.2"/><path d="M13.4 4.2l-2.8 15.6" stroke="#F59E0B" stroke-width="2.2"/></svg>',
+        seo: '<svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15.2 15.2L20.5 20.5"/></svg>'
+      };
+      function randSeed(n) { const x = Math.sin(n) * 10000; return x - Math.floor(x); }
+      function makeDots(seed) {
+        return Array.from({ length: 16 }, (_, i) => {
+          const r1 = randSeed(seed + i * 3.17), r2 = randSeed(seed + i * 7.91), r3 = randSeed(seed + i * 13.37);
+          return { angle: r1 * Math.PI * 2, dist: 20 + r2 * 42, radius: 0.9 + r2 * 2.1, alpha: 0.25 + r3 * 0.55, halo: r3 > 0.84, haloR: 4 + r1 * 5 };
+        });
+      }
+      const emblemDefs = [
+        { label: 'OpenAI',    icon: 'openai',    orbit: 0, phase: 0.4, size: 42 },
+        { label: 'GA4',       icon: 'ga4',       orbit: 0, phase: 3.4, size: 40 },
+        { label: 'SEO',       icon: 'seo',       orbit: 0, phase: 5.2, size: 36 },
+        { label: 'Gemini',    icon: 'gemini',    orbit: 1, phase: 1.2, size: 46 },
+        { label: 'Claude',    icon: 'claude',    orbit: 1, phase: 4.0, size: 42 },
+        { label: 'APIs',      icon: 'api',       orbit: 1, phase: 5.8, size: 38 },
+        { label: 'Meta',      icon: 'meta',      orbit: 2, phase: 0.8, size: 44 },
+        { label: 'Google Ads',icon: 'googleAds', orbit: 2, phase: 3.1, size: 40 },
+        { label: 'GTM',       icon: 'gtm',       orbit: 2, phase: 5.4, size: 38 },
+        { label: 'ChatGPT',   icon: 'chatgpt',   orbit: 3, phase: 0.2, size: 40 },
+        { label: 'YouTube',   icon: 'youtube',   orbit: 3, phase: 2.2, size: 44 },
+        { label: 'TikTok',    icon: 'tiktok',    orbit: 3, phase: 4.6, size: 42 }
+      ];
+      emblemDefs.forEach((def, i) => {
+        def.dots = makeDots((i + 1) * 19.37);
+        const el = document.createElement('div');
+        el.className = 'orbit-emblem';
+        el.title = def.label;
+        el.style.width = def.size + 'px';
+        el.style.height = def.size + 'px';
+        el.innerHTML = '<div class="emblem-badge">' + ICONS[def.icon] + '</div>';
+        layer.appendChild(el);
+        def.el = el;
+      });
+      let W = 0, H = 0, dpr = 1, heroVisible = true, isMobile = false;
+      let slotCX = 0, slotCY = 0;
+      function resize() {
+        const rect = hero.getBoundingClientRect();
+        isMobile = window.matchMedia('(max-width: 767px)').matches;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = rect.width; H = rect.height;
+        if (slot) {
+          // Centre of the mobile orbital slot, relative to the hero.
+          // On mobile this slot is the first in-flow element of the hero,
+          // above .hero-content, so slotCY lands at the top of the hero.
+          const slotRect = slot.getBoundingClientRect();
+          slotCX = slotRect.left - rect.left + slotRect.width / 2;
+          slotCY = slotRect.top - rect.top + slotRect.height / 2;
+        }
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function centre() {
+        if (isMobile) {
+          // Mobile (max-width: 767px): centre the orbital system in the
+          // dedicated slot at the TOP of the hero, above all hero text and
+          // buttons. The in-flow .hero-orbit-slot (360px tall, before
+          // .hero-content in the DOM) reserves this space, and its centre
+          // is measured in resize(), so the rings, dot network, emblems
+          // and JH core render there on every device — clear of the copy
+          // that flows underneath it. Scale and the dot network are kept
+          // compact so the whole system fits inside the top slot.
+          const scale = Math.min(0.48, Math.max(0.38, Math.min(1.05, W / 1150)));
+          const cx = slotCX || W * 0.5;
+          const cy = slotCY || 180;
+          return { cx, cy, scale };
+        }
+        // Desktop / tablet: unchanged layout.
+        const cx = W > 900 ? W * 0.78 : W * 0.5;
+        const cy = H * 0.46;
+        const scale = Math.max(0.45, Math.min(1.05, W / 1150));
+        return { cx, cy, scale };
+      }
+      function pointAt(orbit, a, cx, cy, scale, tilt) {
+        const lx = Math.cos(a) * orbit.rx * scale;
+        const ly = Math.sin(a) * orbit.ry * scale;
+        const cosT = Math.cos(tilt), sinT = Math.sin(tilt);
+        return { x: cx + lx * cosT - ly * sinT, y: cy + lx * sinT + ly * cosT, depth: (Math.sin(a) + 1) / 2 };
+      }
+      function draw(now) {
+        if (!W || !H) return;
+        const t = now || 0;
+        const { cx, cy, scale } = centre();
+        const tilt = -0.07 + Math.sin(t * 0.00004) * 0.015;
+        ctx.clearRect(0, 0, W, H);
+        ORBITS.forEach((orbit, i) => {
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, orbit.rx * scale, orbit.ry * scale, tilt, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(24,24,27,' + orbit.alpha + ')';
+          ctx.lineWidth = 1.1;
+          ctx.setLineDash(i === ORBITS.length - 1 ? [2, 7] : []);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        });
+        const points = emblemDefs.map((def) => {
+          const orbit = ORBITS[def.orbit];
+          const a = def.phase + t * orbit.speed;
+          return { def, orbit, a, p: pointAt(orbit, a, cx, cy, scale, tilt) };
+        });
+        points.forEach(({ orbit, a, p }) => {
+          for (let k = 1; k <= 5; k++) {
+            const tp = pointAt(orbit, a - k * 0.035, cx, cy, scale, tilt);
+            ctx.beginPath();
+            ctx.arc(tp.x, tp.y, 1.6, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(24,24,27,' + (0.16 - k * 0.022) * (0.4 + p.depth * 0.6) + ')';
+            ctx.fill();
+          }
+        });
+        const sorted = [...points].sort((a, b) => a.p.depth - b.p.depth);
+        const dotScale = isMobile ? 0.72 : 1;
+        sorted.forEach(({ def, p }) => {
+          const depthScale = (0.82 + p.depth * 0.32) * dotScale;
+          def.dots.forEach((dot) => {
+            const dx = Math.cos(dot.angle) * dot.dist * depthScale;
+            const dy = Math.sin(dot.angle) * dot.dist * depthScale;
+            const x2 = p.x + dx, y2 = p.y + dy;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(x2, y2);
+            ctx.strokeStyle = 'rgba(39,39,42,' + (0.10 + dot.alpha * 0.22) + ')';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(x2, y2, dot.radius, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(39,39,42,' + (dot.alpha * (0.45 + p.depth * 0.55)) + ')';
+            ctx.fill();
+            if (dot.halo) {
+              ctx.beginPath();
+              ctx.arc(x2, y2, dot.haloR, 0, Math.PI * 2);
+              ctx.strokeStyle = 'rgba(139,92,246,0.55)';
+              ctx.lineWidth = 1.2;
+              ctx.stroke();
+            }
+          });
+        });
+        points.forEach(({ def, p }) => {
+          const s = 0.82 + p.depth * 0.28;
+          def.el.style.transform = 'translate3d(' + p.x + 'px,' + p.y + 'px,0) translate(-50%,-50%) scale(' + s + ')';
+          def.el.style.opacity = (0.55 + p.depth * 0.45).toFixed(3);
+          def.el.style.zIndex = String(10 + Math.round(p.depth * 20));
+        });
+        if (core) {
+          core.style.left = '0px';
+          core.style.top = '0px';
+          const breathe = 1 + Math.sin(t * 0.001) * 0.015;
+          core.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0) translate(-50%,-50%) rotate(-6deg) scale(' + breathe + ')';
+          core.style.opacity = '1';
+        }
+      }
+      function tick(now) {
+        if (heroVisible) draw(now);
+        if (!prefersReduced) requestAnimationFrame(tick);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => { heroVisible = entries[0].isIntersecting; }, { threshold: 0.02 }).observe(hero);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
