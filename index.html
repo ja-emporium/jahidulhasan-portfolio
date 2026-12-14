@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Md. Jahidul Hasan (Sojal) — AI Systems, Growth &amp; Creative Technologist</title>
   <meta name="description" content="Portfolio of Md. Jahidul Hasan (Sojal) — AI Systems, Growth & Creative Technologist (B.Sc. in CSE from AIUB; Dhaka, Bangladesh). AI Automation & APIs, AI Content/Image/Video Creation (ChatGPT, Gemini, Claude), Multi-Channel Paid Ads (Meta, Google, YouTube, TikTok), GTM, GA4, SEO, Funnel/ROAS Optimization, and Web Development (HTML/CSS/JS)." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23000'/><text x='50' y='69' font-size='54' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>J</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23059669'/><text x='50' y='69' font-size='54' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>J</text></svg>" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -52,8 +52,13 @@
     .hero-orbit-slot { display: none; }
     .hero-veil {
       background:
-        linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.9) 30%, rgba(255,255,255,.35) 55%, rgba(255,255,255,0) 74%),
+        radial-gradient(ellipse 62% 58% at 42% 42%, rgba(255,255,255,.96) 0%, rgba(255,255,255,.92) 52%, rgba(255,255,255,.55) 74%, rgba(255,255,255,0) 92%),
+        linear-gradient(90deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.94) 34%, rgba(255,255,255,.45) 58%, rgba(255,255,255,0) 78%),
         radial-gradient(ellipse 52% 70% at 78% 42%, rgba(255,255,255,0) 38%, rgba(255,255,255,.5) 78%, rgba(255,255,255,.95) 100%);
+    }
+    /* Clear hero copy over the orbital graphic */
+    .hero-content h1, .hero-content > p {
+      text-shadow: 0 1px 0 rgba(255,255,255,.95), 0 0 18px rgba(255,255,255,.95), 0 0 42px rgba(255,255,255,.9);
     }
     @media (max-width: 767px) {
       /* Mobile: the orbital system sits in the reserved slot at the TOP of the
@@ -117,6 +122,44 @@
       .orbit-core { width: 76px; height: 76px; border-radius: 24px; left: 50%; top: 180px; }
       .orbit-core-mark { font-size: 26px; }
     }
+  </style>
+
+  <style id="emerald-growth-theme">
+    /* Emerald Growth palette — chosen 2026-12-14: ink #0C1A17, emerald #059669, lime #A3E635, paper #FAFAF9 */
+    ::selection { background:#059669; color:#fff; }
+    body { background:#FAFAF9 !important; color:#0C1A17 !important; }
+    header { background:rgba(250,250,249,.88) !important; border-bottom-color:rgba(5,150,105,.18) !important; }
+    .dot-bg { background-image:radial-gradient(circle, rgba(5,150,105,.30) 1px, transparent 1px); }
+    ::-webkit-scrollbar-thumb { background:#A7F3D0; }
+    ::-webkit-scrollbar-thumb:hover { background:#6EE7B7; }
+    /* Logo + primary buttons */
+    header a[href="#top"] > span:first-child { background:linear-gradient(145deg,#0C1A17,#059669) !important; }
+    a.bg-zinc-950 { background:#047857 !important; box-shadow:0 8px 20px rgba(5,150,105,.28) !important; }
+    a.bg-zinc-950:hover { background:#065F46 !important; }
+    /* Hero */
+    .hero-content > p:first-child { color:#047857 !important; }
+    .hero-content h1 span { color:#059669 !important; }
+    .hero-content .rounded-full.border { border-color:rgba(5,150,105,.25) !important; }
+    .orbit-core { background:linear-gradient(145deg,#ECFDF5 0%,#A7F3D0 42%,#FFFFFF 58%,#6EE7B7 100%); color:#0C1A17; box-shadow:inset 0 1px 0 #fff, inset 0 -10px 20px rgba(5,150,105,.18), 0 22px 44px rgba(5,150,105,.28); }
+    .orbit-core-sub { color:#047857; }
+    .emblem-badge { border-color:rgba(5,150,105,.30); box-shadow:0 10px 24px rgba(12,26,23,.16), inset 0 1px 0 #fff; }
+    /* Section eyebrows + headings accents */
+    main section > div > p.font-mono, #projects > p.font-mono { color:#047857 !important; }
+    a:hover { color:#047857; }
+    nav a:hover, footer a:hover { color:#047857 !important; background:rgba(5,150,105,.08); }
+    /* Metrics table */
+    #metrics .overflow-x-auto { border-color:rgba(5,150,105,.22) !important; }
+    #metrics thead tr { background:#ECFDF5 !important; }
+    /* Project cards */
+    .jh-project { border-color:rgba(5,150,105,.25) !important; transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .jh-project:hover { transform:translateY(-3px); border-color:rgba(5,150,105,.55) !important; box-shadow:0 16px 32px rgba(5,150,105,.14); }
+    .jh-project .jh-metric { color:#047857 !important; }
+    .jh-project a { color:#047857 !important; font-weight:600; }
+    /* Contact panel */
+    #contact .bg-zinc-950 { background:linear-gradient(135deg,#0C1A17 0%,#064E3B 72%,#065F46 100%) !important; }
+    #contact p.font-mono:first-child { color:#A3E635 !important; }
+    .jh-social a:hover { border-color:#A3E635 !important; color:#A3E635 !important; }
+    footer { border-top-color:rgba(5,150,105,.18) !important; }
   </style>
 </head>
 
@@ -194,10 +237,10 @@
 
       <h1 class="mx-auto mt-4 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-6xl">
         AI systems. Growth.<br class="hidden sm:block" />
-        <span class="text-zinc-400">Creative technology.</span>
+        <span class="text-zinc-500">Creative technology.</span>
       </h1>
 
-      <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg">
+      <p class="mx-auto mt-5 max-w-2xl rounded-3xl bg-white/75 px-5 py-4 text-base font-medium leading-relaxed text-zinc-800 shadow-[0_0_40px_rgba(255,255,255,.9)] backdrop-blur-sm sm:text-lg">
         I&apos;m <span class="font-semibold text-zinc-950">Md. Jahidul Hasan (Sojal)</span> — an AI Systems, Growth &amp; Creative
         Technologist with a <span class="font-semibold text-zinc-950">B.Sc. in CSE from AIUB</span>, based in
         <span class="font-semibold text-zinc-950">Dhaka, Bangladesh</span>. I connect AI automation, paid media, SEO,
